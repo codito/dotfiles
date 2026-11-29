@@ -37,6 +37,3 @@ fi
 if command -v mcfly &> /dev/null; then
     eval "$(mcfly init zsh)"
 fi
-if command -v rbw &> /dev/null; then
-    [[ -o interactive ]] && { rbw unlocked || rbw unlock }
-fi
