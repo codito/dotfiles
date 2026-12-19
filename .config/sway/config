@@ -1,7 +1,7 @@
 # Sway config file
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 # And https://github.com/swaywm/sway/wiki
-# Last Modified: 19/12/2026, 10:58:55 +0530
+# Last Modified: 19/12/2026, 13:45:19 +0530
 #
 
 include /etc/sway/config.d/*
@@ -168,6 +168,13 @@ mode "resize" {
 }
 
 bindsym $mod+Shift+w mode "resize"
+
+## Keyboard input {{{1
+input type:keyboard {
+    xkb_layout "us"
+    xkb_variant "altgr-intl"
+    xkb_options "compose:menu,level3:ralt_switch"
+}
 
 ## Global Keybindings {{{1
 # Lock screen: use -f with swaylock to fork 
