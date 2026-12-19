@@ -1,7 +1,7 @@
 # ZSH env file
 # sourced for all terminals
 # Created: Sat 29 Nov 2008 12:14:40 PM IST
-# Last Modified: 18/12/2026, 16:36:41 +0530
+# Last Modified: 19/12/2026, 14:00:46 +0530
 
 export EDITOR="nvim"
 export PATH=${PATH}:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.yarn/bin:$HOME/bin
@@ -32,5 +32,3 @@ export PYTHON_VENV_NAME=.venv
 
 # SSH
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/rbw/ssh-agent-socket"
-
-source ~HOME/.config/.env

@@ -1,7 +1,7 @@
 # Sway config file
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 # And https://github.com/swaywm/sway/wiki
-# Last Modified: 19/12/2026, 13:45:19 +0530
+# Last Modified: 19/12/2026, 13:58:24 +0530
 #
 
 include /etc/sway/config.d/*
@@ -23,12 +23,12 @@ output DP-1 mode 1920x1080@74.973Hz subpixel rgb
 # font pango:Delugia 10
 font pango:Iosevka Aile 10
 # Do not use borders for windows or floats
-default_border pixel 2px
+default_border pixel 2
 # default_border none
 default_floating_border none
 
 # Hide edge borders if one window, enable otherwise
-hide_edge_borders smart
+hide_edge_borders --i3 smart
 
 ## Window Management {{{1
 # Do not move mouse to center of window on focus
