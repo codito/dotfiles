@@ -1,7 +1,7 @@
 # Sway config file
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 # And https://github.com/swaywm/sway/wiki
-# Last Modified: 19/12/2026, 08:42:34 +0530
+# Last Modified: 19/12/2026, 10:58:55 +0530
 #
 
 include /etc/sway/config.d/*
@@ -172,10 +172,10 @@ bindsym $mod+Shift+w mode "resize"
 ## Global Keybindings {{{1
 # Lock screen: use -f with swaylock to fork 
 exec swayidle -w \
-    timeout 300 'swaylock -f --fade-in 5 --grace 10' \
+    timeout 300 'swaylock -f -c 000000' \
     timeout 305 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"'
-bindsym $mod+Mod1+l exec swaylock -c 000000
+bindsym $mod+Mod1+l exec swaylock -f -c 000000
 
 # Screenshot
 # Select region and copy to clipboard
