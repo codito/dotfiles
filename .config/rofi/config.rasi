@@ -1,5 +1,5 @@
 configuration {
-        modi: "window,drun,run,windowcd,filebrowser,combi";
+        modi: "window,drun,run,filebrowser,combi";
         font: "Iosevka Aile 10";
         combi-modi: "window,drun,run,windowcd,filebrowser";
         show-icons: true;

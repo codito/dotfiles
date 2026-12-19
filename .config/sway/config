@@ -1,0 +1,226 @@
+# Sway config file
+# Please see http://i3wm.org/docs/userguide.html for a complete reference!
+# And https://github.com/swaywm/sway/wiki
+# Last Modified: 18/12/2026, 21:41:33 +0530
+#
+
+include /etc/sway/config.d/*
+
+## Modifer {{{1
+# Set modifier to Windows key
+set $mod Mod4
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+## Appearance {{{1
+# Font for window titles. Will also be used by the bar unless a different font
+# is used in the bar {} block below.
+#font pango:DejaVu Sans Mono 9
+# font pango:Delugia 10
+font pango:Iosevka Aile 10
+# Do not use borders for windows or floats
+default_border pixel 2px
+# default_border none
+default_floating_border none
+
+# Hide edge borders if one window, enable otherwise
+hide_edge_borders smart
+
+## Window Management {{{1
+# Do not move mouse to center of window on focus
+mouse_warping none
+# Focus shouldn't follow the mouse
+focus_follows_mouse no
+# Set urgent hint if a window in another workspace is activated
+# Still focus if the window is in current workspace
+focus_on_window_activation smart
+# Automatically move to older workspace on current workspace key
+# E.g. $mod+2 will move to workspace 1 if workspace 1 was the previous one
+workspace_auto_back_and_forth yes
+
+# start a terminal
+bindsym $mod+Return exec ghostty
+
+# kill focused window
+bindsym $mod+Shift+q kill
+
+# start rofi (a program launcher)
+bindsym $mod+r exec "rofi -show combi"
+bindsym $mod+c exec "rofi -show calc -modi calc -no-show-match -no-sort"
+
+# change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# change focus between containers
+bindsym $mod+Tab focus parent; focus right; focus child
+bindsym $mod+Shift+Tab focus parent; focus left; focus child
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+j move up
+bindsym $mod+Shift+l move right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split in horizontal orientation
+bindsym $mod+minus split h
+
+# split in vertical orientation
+bindsym $mod+bar split v
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# focus the child container
+bindsym $mod+d focus child
+
+# switch to workspace
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+bindsym $mod+9 workspace 9
+bindsym $mod+0 workspace 10
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+bindsym $mod+Shift+5 move container to workspace 5
+bindsym $mod+Shift+6 move container to workspace 6
+bindsym $mod+Shift+7 move container to workspace 7
+bindsym $mod+Shift+8 move container to workspace 8
+bindsym $mod+Shift+9 move container to workspace 9
+bindsym $mod+Shift+0 move container to workspace 10
+
+# make the currently focused window a scratchpad
+bindsym $mod+Shift+backslash move scratchpad
+# show the first scratchpad window
+bindsym $mod+backslash scratchpad show
+# show the notes scratchpad window, if any
+bindsym $mod+n [title="GVIM$"] scratchpad show
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+# exit i3 (logs you out of your Wayland session)
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+## Modes {{{1
+# Resize window (you can also use the mouse for that)
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+
+        # Pressing left will shrink the window’s width.
+        # Pressing right will grow the window’s width.
+        # Pressing up will shrink the window’s height.
+        # Pressing down will grow the window’s height.
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+
+bindsym $mod+Shift+w mode "resize"
+
+## Global Keybindings {{{1
+# Lock screen
+exec swayidle -w \
+    timeout 300 'swaylock -f -c 000000' \
+    timeout 305 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"'
+bindsym $mod+Mod1+l exec swaylock -c 000000
+
+# Screenshot
+# Select region and copy to clipboard
+bindsym Delete exec grim -g "$(slurp)" - | wl-copy
+
+# Select region and annotate (Flameshot-style editor)
+bindsym Shift+Delete exec grim -g "$(slurp)" - | swappy -f -
+
+# Volume
+bindsym XF86AudioRaiseVolume exec pulseaudio-control up
+bindsym XF86AudioLowerVolume exec pulseaudio-control down
+bindsym XF86AudioMute        exec pulseaudio-control togmute
+bindsym Shift+XF86AudioMute  exec pulseaudio-control next-node --notifications && notify-send -a "Audio device change" "$(pulseaudio-control --node-nicknames-from 'device.string' output)" -i notification-audio -t 1000
+
+# Multimedia Keys
+bindsym Shift+XF86AudioNext     exec playerctl position 5+
+bindsym Shift+XF86AudioPrev     exec playerctl position 5-
+
+bindsym XF86AudioNext           exec playerctl next && notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -i notification-audio-next -t 1000
+bindsym XF86AudioPrev           exec playerctl previous && notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -i notification-audio-previous -t 1000
+bindsym XF86AudioStop           exec playerctl stop && notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -t 1000
+bindsym Shift+XF86AudioStop     exec notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -i notification-audio-play -t 1000
+bindsym XF86AudioPlay           exec playerctl play-pause && notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -i notification-audio-play -t 1000
+
+# Bitwarden
+bindsym $mod+p exec --no-startup-id rofi-rbw --clear-after 10
+
+# Waydroid
+bindsym $mod+u exec waydroid show-full-ui
+for_window [app_id="Waydroid"] fullscreen enable
+
+## Bar {{{1
+# Start Waybar via Sway's bar block
+bar {
+    swaybar_command waybar
+}
+
+# Toggle Waybar visibility
+bindsym $mod+b exec killall -SIGUSR1 waybar
+
+## Monitor {{{1
+#exec --no-startup-id autorandr --change
+
+## Other startup apps {{{1
+exec --no-startup-id pcmanfm --daemon-mode
+exec --no-startup-id dex --autostart --environment sway
+
+## Theme {{{1
+include $HOME/.config/sway/themes/catppuccin-mocha.ini
+
+# vim: set tw=999:

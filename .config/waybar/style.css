@@ -1,0 +1,88 @@
+@import "themes/mocha.css";
+
+* {
+  font-family: "Iosevka Nerd Font Propo", "Iosevka Aile", sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: @base;
+  color: @text;
+}
+
+#sysinfo,
+#audio,
+#network,
+#clock {
+  margin: 0 4px;
+  padding: 0 4px;
+}
+
+#cpu,
+#memory,
+#custom-gpu {
+  margin: 0 4px;
+}
+
+#tray,
+#mode,
+#window {
+  margin: 0 4px;
+}
+
+#window {
+  color: @subtext0;
+}
+#clock {
+  color: @lavender;
+}
+
+#pulseaudio.muted,
+#pulseaudio.mic.muted,
+#network.disconnected {
+  color: @overlay2;
+}
+
+/* Workspaces */
+#workspaces button {
+  padding: 0 4px;
+  margin: 0 1px; /* keeps underlines from merging */
+  background-color: transparent;
+  color: @text;
+  border-bottom: 2px solid transparent;
+  border-radius: 0; /* optional: 3px for a softer look */
+}
+
+#workspaces button:hover {
+  background: @surface0;
+  box-shadow: inherit;
+  text-shadow: inherit;
+}
+
+/* Visible on another monitor: quiet indicator */
+#workspaces button.visible {
+  background-color: transparent;
+}
+
+/* Focused on current monitor: accent indicator */
+#workspaces button.focused,
+#workspaces button.active {
+  background-color: @surface1;
+}
+
+#workspaces button.urgent {
+  background-color: @red;
+  color: @base;
+}
+
+/* --- binding-mode pill -------------------------------------------- */
+#mode {
+  background-color: @lavender;
+  color: @base;
+  padding: 0 8px;
+  border-radius: 0; /* optional: 3px */
+}
