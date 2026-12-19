@@ -49,12 +49,9 @@ window#waybar {
 
 /* Workspaces */
 #workspaces button {
-  padding: 0 4px;
-  margin: 0 1px; /* keeps underlines from merging */
+  padding: 0;
   background-color: transparent;
   color: @text;
-  border-bottom: 2px solid transparent;
-  border-radius: 0; /* optional: 3px for a softer look */
 }
 
 #workspaces button:hover {
