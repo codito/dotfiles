@@ -5,7 +5,10 @@
 #
 # Ctrl+Shift+, will reload configuration.
 font-family = Iosevka Nerd Font Mono
-font-size = 14
+font-size = 13.5
+#font-style = Medium # no medium in Iosevka nfm
+font-thicken = true
+freetype-load-flags = hinting,no-autohint
 
 theme = Catppuccin Mocha
 
