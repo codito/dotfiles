@@ -1,7 +1,7 @@
 # Sway config file
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 # And https://github.com/swaywm/sway/wiki
-# Last Modified: 19/12/2026, 13:58:24 +0530
+# Last Modified: 25/12/2026, 09:17:11 +0530
 #
 
 include /etc/sway/config.d/*
@@ -42,15 +42,8 @@ focus_on_window_activation smart
 # E.g. $mod+2 will move to workspace 1 if workspace 1 was the previous one
 workspace_auto_back_and_forth yes
 
-# start a terminal
-bindsym $mod+Return exec ghostty
-
 # kill focused window
 bindsym $mod+Shift+q kill
-
-# start rofi (a program launcher)
-bindsym $mod+r exec "rofi -show combi"
-bindsym $mod+c exec "rofi -show calc -modi calc -no-show-match -no-sort"
 
 # change focus
 bindsym $mod+h focus left
@@ -140,7 +133,7 @@ bindsym $mod+n [title="GVIM$"] scratchpad show
 # reload the configuration file
 bindsym $mod+Shift+c reload
 # exit i3 (logs you out of your Wayland session)
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'uwsm stop'
 
 ## Modes {{{1
 # Resize window (you can also use the mouse for that)
@@ -177,11 +170,18 @@ input type:keyboard {
 }
 
 ## Global Keybindings {{{1
+# Editor
+bindsym $mod+v exec uwsm app -- ghostty --class=nvim-ghostty -e nvim
+bindsym $mod+Shift+v exec uwsm app -- neovide
+
+# Terminal
+bindsym $mod+Return exec uwsm app -- footclient
+
+# Launcher
+bindsym $mod+r exec uwsm app -- rofi -show combi
+bindsym $mod+c exec uwsm app -- rofi -show calc -modi calc -no-show-match -no-sort
+
 # Lock screen: use -f with swaylock to fork 
-exec swayidle -w \
-    timeout 300 'swaylock -f -c 000000' \
-    timeout 305 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"'
 bindsym $mod+Mod1+l exec swaylock -f -c 000000
 
 # Screenshot
@@ -208,20 +208,15 @@ bindsym Shift+XF86AudioStop     exec notify-send -a "Music" "$(playerctl metadat
 bindsym XF86AudioPlay           exec playerctl play-pause && notify-send -a "Music" "$(playerctl metadata --format '{{artist}} - {{title}}' | sed 's/^ - //')" -i notification-audio-play -t 1000
 
 # Bitwarden
-bindsym $mod+p exec --no-startup-id rofi-rbw --clear-after 10
+bindsym $mod+p exec rofi-rbw --clear-after 10
 
 # Waydroid
-bindsym $mod+u exec waydroid show-full-ui
+bindsym $mod+u exec uwsm app -- waydroid show-full-ui
 for_window [app_id="Waydroid"] fullscreen enable
 
 ## Bar {{{1
-# Start Waybar via Sway's bar block
-bar {
-    swaybar_command waybar
-}
-
 # Toggle Waybar visibility
-bindsym $mod+b exec killall -SIGUSR1 waybar
+bindsym $mod+b exec pkill -x -USR1 waybar
 
 ## Monitor {{{1
 # Day/night modes
@@ -229,8 +224,7 @@ bindsym $mod+Shift+d exec ddcutil --noverify setvcp 10 40 12 40 8a 50
 bindsym $mod+Shift+n exec ddcutil --noverify setvcp 10 40 12 40 8a 20
 
 ## Other startup apps {{{1
-exec --no-startup-id pcmanfm --daemon-mode
-exec --no-startup-id dex --autostart --environment sway
+# None. Use systemd user services please.
 
 ## Theme {{{1
 include $HOME/.config/sway/themes/catppuccin-mocha.ini
